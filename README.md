@@ -75,9 +75,13 @@ Problems I found while collecting the pilot, and what I did about them:
 - **Dutch text.** At least one English page has a Dutch description (RP-T-1964-127(V)).
 - **References to the gallery.** Some texts refer to the museum room ("the nearby print",
   "hanging elsewhere in this gallery"), which makes less sense outside the museum.
-- **Corpus size.** The online catalogue describes 58 sheets, so after removing the pilot, the
-  examples, and empty and duplicate texts, fewer than 50 usable drawings may remain.
-  `data.csv` has [N] texts.
+- **Corpus size.** The assignment asks for about 50 texts, but this source cannot provide that
+  many. The online catalogue describes only about 58 sheets. Only drawings by Rembrandt himself
+  have a description: sheets catalogued as "school of", "attributed to" or "follower of" have an
+  empty description field. Some descriptions are shared by two drawings, so I kept only one of
+  each pair. After removing the 20 pilot drawings and the 3 guideline examples, [N] usable texts
+  remained for `data.csv`. I discussed this with the course instructor, who agreed that I could
+  continue with the smaller corpus and explain it here.
 
 [Add anything else you notice in the scrape.ipynb output.]
 
