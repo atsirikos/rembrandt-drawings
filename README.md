@@ -10,8 +10,8 @@ main focus of each description.
 
 | File | Contents |
 |---|---|
-| `pilot.csv` | 20 descriptions copied by hand, with `label_1` (me) and `label_2` (classmate), labelled with guidelines v1 |
-| `urls.txt` | URLs of the ~50 drawings for the main corpus (collected by hand, no pilot URLs) |
+| `pilot.csv` | 20 descriptions, with `label_1` (me) and `label_2` (classmate), labelled with guidelines v1 |
+| `urls.txt` | URLs of the 27 drawings in the main corpus (no pilot URLs), with the excluded drawings and the reasons |
 | `scrape.ipynb` | Downloads the pages in `urls.txt`, extracts the descriptions, saves `data.csv` |
 | `data.csv` | Scraped corpus: `id`, `url`, `date_scraped`, `text` |
 | `main.csv` | 20 rows from `data.csv`, labelled by me with guidelines v2 |
@@ -41,7 +41,9 @@ Disallow: /en/login
 The rules for all programs (`User-agent: *`) allow the whole site and only disallow newsletter
 pages, login pages and the collection search results. The object pages I scraped
 (`/en/collection/RP-T-...`) are not covered by any `Disallow:` line. Because the search results
-are disallowed, I collected the object URLs by hand instead of scraping the search page.
+are disallowed, I did not use the search page to collect URLs. Instead I found the drawings
+through the museum's open-data search service (`data.rijksmuseum.nl`), which the Rijksmuseum
+offers for reuse of its collection data, and checked each object page.
 `scrape.ipynb` also checks every URL with Python's `urllib.robotparser` before downloading it.
 
 **Terms of use.** The website's "Terms and conditions" page refers to the Rijksmuseum's
@@ -55,15 +57,17 @@ in the CSV files of this repository.
 
 ## Scraping
 
-I scraped the English object pages of [N] drawings by Rembrandt from the Rijksmuseum's
-catalogue of Rembrandt drawings (the collection search filtered on that catalogue). I collected
-the URLs by hand and stored them in `urls.txt`. The notebook waits 1.5 seconds between requests
-and keeps only the short description under the title of each page.
+I scraped the English object pages of 27 drawings by Rembrandt in the Rijksmuseum. To find
+them, I searched the museum's open-data service for drawings made by Rembrandt van Rijn
+(64 results), looked up each object number, and kept the drawings with a usable English
+description that were not already in the pilot or the guideline examples. The list, and every
+excluded drawing with its reason, is in `urls.txt`. The notebook waits 1.5 seconds between
+requests and keeps only the short description under the title of each page.
 
 The description sits in a `<p class="preferred-description">` tag in the page source, so no
 cleaning of menus was needed beyond collapsing spaces.
 
-Problems I found while collecting the pilot, and what I did about them:
+Problems I found, and what I did about them:
 
 - **Empty descriptions.** Only drawings by Rembrandt himself have a description. Drawings
   catalogued as "school of", "manner of", "follower of" or "attributed to" another artist have an
@@ -72,14 +76,16 @@ Problems I found while collecting the pilot, and what I did about them:
 - **Shared descriptions.** Some descriptions cover two drawings shown together in the gallery, so
   two pages have exactly the same text (e.g. RP-T-1930-37 and RP-T-1930-40). I kept only one page
   of each pair.
-- **Dutch text.** At least one English page has a Dutch description (RP-T-1964-127(V)).
+- **Dutch text.** Three English pages have a Dutch description (RP-T-1961-76(V),
+  RP-T-1964-127(V), RP-T-1930-10). I left them out, because the guidelines and labels are in
+  English.
 - **References to the gallery.** Some texts refer to the museum room ("the nearby print",
   "hanging elsewhere in this gallery"), which makes less sense outside the museum.
-- **Corpus size.** The online catalogue describes 58 sheets, so after removing the pilot, the
-  examples, and empty and duplicate texts, fewer than 50 usable drawings may remain.
-  `data.csv` has [N] texts.
-
-[Add anything else you notice in the scrape.ipynb output.]
+- **Corpus size.** The assignment asks for about 50 texts, but this source cannot provide that
+  many. Of the 64 drawings by Rembrandt, 20 are in the pilot, 3 are guideline examples, 4 share
+  their text with one of those, 7 have no description and 3 have a Dutch one. That leaves 27
+  texts in `data.csv`. I discussed this with the course instructor, who agreed that I could
+  continue with the smaller corpus and explain it here.
 
 ## The annotation task
 
@@ -137,7 +143,9 @@ helped, or where it was still hard to choose.]
 
 Pilot annotator: [name].
 
-AI use: I used Claude (Anthropic) to draft the scraping and analysis notebooks, the first version
-of the guidelines and this README, and to collect the 20 pilot texts from the object pages through
-my browser (one page every 1.5 seconds). I checked the texts against the website, labelled all
-texts myself, and [describe what you changed or rewrote].
+AI use: I used Claude (Anthropic) to draft the scraping and analysis notebooks, the guidelines
+(v1, and v2 from our pilot disagreements) and this README. Claude also collected the 20 pilot
+texts and the list of URLs through my browser (one page every 1.5 seconds), and computed a first
+check of the pilot agreement. I chose the website and agreed on the annotation task, checked the texts
+against the website, labelled `label_1` in the pilot and all texts in `main.csv` myself, and
+ran the notebooks. [Add what you changed or rewrote yourself.]
