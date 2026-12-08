@@ -1,12 +1,39 @@
-# One Rijksmuseum object URL per line, English version, format:
-#   https://www.rijksmuseum.nl/en/collection/RP-T-1930-61
+# Main corpus: drawings by Rembrandt van Rijn in the Rijksmuseum with an English description.
+# Found via the Rijksmuseum open-data search (creator = Rembrandt van Rijn, type = drawing,
+# 64 results), then checked by hand. Lines starting with # are ignored by scrape.ipynb.
 #
-# Do NOT add these (lines starting with # are ignored):
-# - the 20 pilot drawings (see pilot.csv)
-# - the 3 guideline examples: RP-T-1898-A-3689, RP-T-1889-A-2046(R), RP-T-1896-A-3172
-# - drawings that share their text with a pilot or example drawing:
-#   RP-T-1930-37 (= RP-T-1930-40), RP-T-1930-38 (= RP-T-1996-6), RP-T-1889-A-2045 (= RP-T-1889-A-2046(R))
-#
-# Only drawings by "Rembrandt van Rijn" have a description. Drawings by "school of",
-# "manner of", "follower of" or "attributed to" another artist have no description.
+# Left out (37 of 64):
+# - 20 pilot drawings (see pilot.csv)
+# - 3 guideline examples: RP-T-1898-A-3689, RP-T-1889-A-2046(R), RP-T-1896-A-3172
+# - same text as a pilot or example drawing: RP-T-1930-37, RP-T-1930-38, RP-T-1889-A-2045,
+#   RP-T-1889-A-2047(R)
+# - empty description: RP-T-1889-A-2046(V), RP-T-1889-A-2047(V), RP-T-1930-54(V),
+#   RP-T-1930-28(V), RP-T-1930-41, RP-T-1961-83, RP-T-1897-A-3203
+# - Dutch description on the English page: RP-T-1961-76(V), RP-T-1964-127(V), RP-T-1930-10
+https://www.rijksmuseum.nl/en/collection/RP-T-1891-A-2424
+https://www.rijksmuseum.nl/en/collection/RP-T-1961-76(R)
+https://www.rijksmuseum.nl/en/collection/RP-T-1930-22
+https://www.rijksmuseum.nl/en/collection/RP-T-1901-A-4520(R)
+https://www.rijksmuseum.nl/en/collection/RP-T-1961-77
+https://www.rijksmuseum.nl/en/collection/RP-T-1901-A-4518
+https://www.rijksmuseum.nl/en/collection/RP-T-1930-28(R)
+https://www.rijksmuseum.nl/en/collection/RP-T-1930-32(R)
+https://www.rijksmuseum.nl/en/collection/RP-T-1961-80
+https://www.rijksmuseum.nl/en/collection/RP-T-1930-9
+https://www.rijksmuseum.nl/en/collection/RP-T-1930-17
+https://www.rijksmuseum.nl/en/collection/RP-T-1889-A-2049
+https://www.rijksmuseum.nl/en/collection/RP-T-1930-47
+https://www.rijksmuseum.nl/en/collection/RP-T-1889-A-2056
+https://www.rijksmuseum.nl/en/collection/RP-T-1969-222
 https://www.rijksmuseum.nl/en/collection/RP-T-1930-61
+https://www.rijksmuseum.nl/en/collection/RP-T-1930-23
+https://www.rijksmuseum.nl/en/collection/RP-T-1930-2
+https://www.rijksmuseum.nl/en/collection/RP-T-1930-18
+https://www.rijksmuseum.nl/en/collection/RP-T-1901-A-4529
+https://www.rijksmuseum.nl/en/collection/RP-T-1930-24
+https://www.rijksmuseum.nl/en/collection/RP-T-1930-21
+https://www.rijksmuseum.nl/en/collection/RP-T-1930-8
+https://www.rijksmuseum.nl/en/collection/RP-T-1930-16
+https://www.rijksmuseum.nl/en/collection/RP-T-1955-48
+https://www.rijksmuseum.nl/en/collection/RP-T-1901-A-4524
+https://www.rijksmuseum.nl/en/collection/RP-T-1961-82

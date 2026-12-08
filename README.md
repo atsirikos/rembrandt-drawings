@@ -75,13 +75,9 @@ Problems I found while collecting the pilot, and what I did about them:
 - **Dutch text.** At least one English page has a Dutch description (RP-T-1964-127(V)).
 - **References to the gallery.** Some texts refer to the museum room ("the nearby print",
   "hanging elsewhere in this gallery"), which makes less sense outside the museum.
-- **Corpus size.** The assignment asks for about 50 texts, but this source cannot provide that
-  many. The online catalogue describes only about 58 sheets. Only drawings by Rembrandt himself
-  have a description: sheets catalogued as "school of", "attributed to" or "follower of" have an
-  empty description field. Some descriptions are shared by two drawings, so I kept only one of
-  each pair. After removing the 20 pilot drawings and the 3 guideline examples, [N] usable texts
-  remained for `data.csv`. I discussed this with the course instructor, who agreed that I could
-  continue with the smaller corpus and explain it here.
+- **Corpus size.** The online catalogue describes 58 sheets, so after removing the pilot, the
+  examples, and empty and duplicate texts, fewer than 50 usable drawings may remain.
+  `data.csv` has [N] texts.
 
 [Add anything else you notice in the scrape.ipynb output.]
 
@@ -105,13 +101,31 @@ reading each sentence and judging its role, which sentiment or named-entity tool
 [Classmate] and I each labelled the 20 texts in `pilot.csv` with `guidelines_v1.md`, without
 discussing them.
 
-- Agreement: [x] of 20 texts ([x]%), Cohen's kappa = [x] ([slight / fair / moderate / substantial]).
-- Label use: [e.g. I used SUBJECT 9 times, my classmate 12 times].
-- Main disagreements (see the confusion matrix in `analysis.ipynb`): [e.g. most disagreements
-  were between SUBJECT and CONTEXT for descriptions that name the sitter, such as pilot_7].
-- What this says about the guidelines: [e.g. the SUBJECT / MAKING border was clear, but the
-  guidelines did not say whether naming the person shown counts as SUBJECT or CONTEXT].
-- Changes in `guidelines_v2.md`: [list them].
+- **Agreement:** 16 of 20 texts (80%), Cohen's kappa = 0.63. On the Landis and Koch scale this
+  is "substantial" agreement, but with only 20 texts one changed label moves kappa noticeably,
+  so I read it as a rough indication.
+- **Label use:** both of us used SUBJECT most often (me 13 times, my classmate 12), then
+  CONTEXT (4 each) and MAKING (me 3, my classmate 4). SUBJECT dominates because many
+  descriptions start by describing the scene.
+- **Main disagreements** (see the confusion matrix in `analysis.ipynb`): three of the four were
+  between SUBJECT and CONTEXT, and one between CONTEXT and MAKING:
+  - pilot_4 (the actor Ruyter as King Ahasuerus): I chose CONTEXT because the text starts with
+    who the actor was; my classmate chose SUBJECT because it then describes his roles.
+  - pilot_5 (nude model by a stove): I chose SUBJECT, my classmate CONTEXT. The text is mostly
+    about life-drawing sessions in general, not only this drawing.
+  - pilot_7 (view from the Blauwbrug): I chose SUBJECT, my classmate CONTEXT. The text mixes where
+    Rembrandt stood, what the view shows, and who lived in the tollhouse.
+  - pilot_3 (sheets cut by dealers): I chose CONTEXT, my classmate MAKING. The cutting is both
+    something dealers did (context) and something visible on the sheet (making).
+- **What this says about the guidelines:** the MAKING label was clear: we never confused
+  MAKING with SUBJECT. The border between SUBJECT and CONTEXT was not: v1 did not say how to
+  treat a real person shown in a role, general statements about the period, or the history of
+  a place shown. My classmate also commented that many texts could have more than one label,
+  because the descriptions mix the scene, the technique and the background.
+- **Changes in `guidelines_v2.md`:** I kept one label per text, as the assignment requires,
+  but made the choice of the main label explicit (label each sentence, then count). I added a
+  table that assigns a label to each kind of sentence, including the four cases above, and a
+  worked example of the tie rule. I did not change the labels in `pilot.csv`.
 
 ## The main round
 
