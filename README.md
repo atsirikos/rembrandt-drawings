@@ -4,8 +4,6 @@ A small corpus of short museum descriptions of drawings by Rembrandt van Rijn,
 scraped from the Rijksmuseum's online collection, with an annotation task on the
 main focus of each description.
 
-> **TODO before submitting:** replace every `[...]` below and delete this note.
-
 ## Files
 
 | File | Contents |
@@ -104,7 +102,7 @@ reading each sentence and judging its role, which sentiment or named-entity tool
 
 ## The pilot
 
-[Classmate] and I each labelled the 20 texts in `pilot.csv` with `guidelines_v1.md`, without
+Firat Belli and I each labelled the 20 texts in `pilot.csv` with `guidelines_v1.md`, without
 discussing them.
 
 - **Agreement:** 16 of 20 texts (80%), Cohen's kappa = 0.63. On the Landis and Koch scale this
@@ -135,17 +133,33 @@ discussing them.
 
 ## The main round
 
-I labelled 20 texts from `data.csv` with `guidelines_v2.md` (`main.csv`).
-[Were the revised guidelines easier to apply? Give one example, with its id, where the new rule
-helped, or where it was still hard to choose.]
+I labelled 20 texts from `data.csv` with `guidelines_v2.md` (`main.csv`): 11 SUBJECT, 6 CONTEXT
+and 3 MAKING. Labelling each sentence first and then counting made most choices quicker than in
+the pilot, even though, as Firat had observed, most texts mix two or three labels. The rules
+helped for main_2 (an actor in the role of Capitano): the text has two sentences about the role
+and costume shown (SUBJECT) and two about Rembrandt's interest in theatre and the double meaning
+of "tas" (CONTEXT), and the tie rule settled it as CONTEXT.
+
+It was still hard to choose for the biblical scenes. In my first pass I labelled main_6, main_9
+and main_12 as CONTEXT, because they retell a Bible story, and main_24 as SUBJECT, because it
+starts by describing the sketches. When I checked each sentence against the table again, the
+biblical texts mostly describe the moment shown (SUBJECT), and main_24 spends two of its three
+sentences on a painting in Bucharest (CONTEXT), so I corrected these four labels. This shows that
+the sentence table works when it is applied strictly, but that it is easy to fall back on a
+first impression of the whole text. A version 3 should also say what to do with parts of a story
+that happen outside the moment shown (for example "Ruth and Boaz would eventually marry" in
+main_10). Without a second annotator in this round, I cannot measure whether v2 raised the
+agreement.
 
 ## Classmate and AI use
 
-Pilot annotator: [name].
+Pilot annotator: Firat Belli.
 
-AI use: I used Claude (Anthropic) to draft the scraping and analysis notebooks, the guidelines
-(v1, and v2 from our pilot disagreements) and this README. Claude also collected the 20 pilot
-texts and the list of URLs through my browser (one page every 1.5 seconds), and computed a first
-check of the pilot agreement. I chose the website and agreed on the annotation task, checked the texts
-against the website, labelled `label_1` in the pilot and all texts in `main.csv` myself, and
-ran the notebooks. [Add what you changed or rewrote yourself.]
+AI use: I used Claude (Anthropic) to help draft the scraping and analysis notebooks, the
+annotation guidelines and this README, and to find the drawing URLs through the Rijksmuseum's
+open-data search. Claude gathered a first version of the 20 pilot texts from the object pages, and
+I then checked every text against its page by hand. I chose the website, agreed on the annotation
+task, labelled the pilot (`label_1`) and all texts in `main.csv` myself, and ran `scrape.ipynb`,
+which scraped the texts in `data.csv`. Claude also computed a first check of the pilot agreement and
+pointed out four main-round labels that did not follow the v2 sentence table; I rechecked those
+texts and corrected the labels.
